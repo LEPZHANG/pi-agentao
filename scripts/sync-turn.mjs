@@ -200,6 +200,8 @@ function git(repo, args, options = {}) {
 	const result = spawnSync("git", args, {
 		cwd: repo,
 		encoding: "utf8",
+		env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
+		timeout: 120_000,
 		maxBuffer: 16 * 1024 * 1024,
 		...options,
 	});

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_a6406e06-b675-42b0-a0e3-2355a80e1816",
+  "turn_id": "3",
+  "completed_at": "2026-12-10T11:04:33.819Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-xdtpboxz:completed\" category=\"task\" type=\"task.completed\" source_kind=\"background_task\" source_id=\"bash-xdtpboxz\">\nTitle: Background process completed\nSeverity: info\nWall time: 68.924 seconds\nBash: git ls-remote origin refs/heads/main completed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_93850b91-e553-4c36-b93e-2ca70340ccea/session_a6406e06-b675-42b0-a0e3-2355a80e1816/agents/main/tasks/bash-xdtpboxz/output.log\" bytes=\"57\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_93850b91-e553-4c36-b93e-2ca70340ccea/session_a6406e06-b675-42b0-a0e3-2355a80e1816/agents/main/tasks/bash-xdtpboxz/output.log\n</output-file>\n</notification>",
+  "response": "认证正常，仓库也确认为 Public。推送进程卡在凭据/HTTP 阶段已超过六分钟；我会终止这个卡住的进程，保留提交，并在禁用终端交互提示的情况下重试，让潜在错误直接返回。"
+}

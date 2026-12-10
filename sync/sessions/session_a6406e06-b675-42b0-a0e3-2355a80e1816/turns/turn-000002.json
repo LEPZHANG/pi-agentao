@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_a6406e06-b675-42b0-a0e3-2355a80e1816",
+  "turn_id": "2",
+  "completed_at": "2026-12-10T11:03:29.134Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "这样，我们写个脚本。我们每轮对话结束，自动传到github上面，按turn来算，然后写个readme,说明一下这个情况，那这样我在其他终端上也能同步了。",
+  "response": "同步脚本和 README 已完成，并配置了 Stop hook。每轮会保存脱敏后的用户消息和助手回复、提交代码修改并推送 GitHub。其他终端执行 git pull 即可查看代码和对话记录。当前会话需要执行 /reload 使配置生效，其他机器按 README 配置自己的 hook。注意：这不是 Kimi 内部会话恢复，公开仓库不要记录敏感信息。"
+}
