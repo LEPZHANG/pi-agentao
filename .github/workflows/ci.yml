@@ -1,0 +1,635 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# A new push to a PR cancels that PR's run still in progress: only the latest
+# commit's result is read. A push to main gets a group of its own (its run id),
+# not one keyed on the ref: a shared group holds at most one pending run, so a
+# third push would cancel the waiting one even with cancel-in-progress off.
+# Every merge keeps a complete run.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # ─────────────────────────────────────────────────────────────
+  # Job 0 · Generated-schema drift check (fast fail signal)
+  # ─────────────────────────────────────────────────────────────
+  schema-check:
+    name: Schema drift
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Install Python 3.12
+        run: uv python install 3.12
+
+      # `--locked` on every `uv sync` / `uv run` in this file: a `uv.lock`
+      # that no longer matches pyproject.toml fails CI instead of being
+      # quietly re-resolved, so what CI tests is what the lock pins. The
+      # example jobs below already did this. `uv lock` is the remedy.
+      - name: Install dependencies
+        run: uv sync --locked --python 3.12
+
+      - name: Verify replay schemas match agentao/replay/events.py
+        run: uv run --locked --python 3.12 python scripts/write_replay_schema.py --check
+
+      - name: Verify host schemas match agentao/host/models.py + agentao/acp/schema.py
+        run: uv run --locked --python 3.12 python scripts/write_host_schema.py --check
+
+  # ─────────────────────────────────────────────────────────────
+  # Job 0b · P0.4 typing gate — mypy --strict on agentao.host
+  # ─────────────────────────────────────────────────────────────
+  typing-gate:
+    name: Typing gate (mypy --strict on host)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Install Python 3.12
+        run: uv python install 3.12
+
+      - name: Install dependencies (incl. dev group for mypy)
+        run: uv sync --locked --python 3.12 --group dev
+
+      # The three `mypy`-marked tests in tests/test_host_typing.py: the package
+      # itself (`mypy --strict --package agentao.host`), a downstream file that
+      # imports every public name, and a strict host's use of Agentao. The test
+      # jobs leave them out (`-m "not slow and not mypy"`), so this is the one
+      # place they run: Ubuntu, Python 3.12. They took 30-40 s of every test job.
+      - name: mypy --strict on agentao.host and on a strict host's use of it
+        run: uv run --locked --python 3.12 python -m pytest tests/test_host_typing.py -m mypy -v --tb=short
+
+  lint-gate:
+    name: Lint gate (ruff, defect rules only)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Install Python 3.12
+        run: uv python install 3.12
+
+      # One step, no separate `uv sync`: `uv run` syncs on its own, and a
+      # preceding `uv sync --only-group dev` would just be undone by it
+      # (measured — `uv run` re-syncs the default set and evicts ruff, so
+      # the two-step form fails with "Failed to spawn: ruff").
+      #
+      # `--only-group dev` and not `--group dev`: ruff is a static analyser
+      # that never imports the project, so building and installing agentao
+      # (plus mypy/pytest/build/twine) is pure wall-clock. Measured at 33
+      # packages and no project build, versus a full sync for typing-gate.
+      #
+      # Both the rules AND the scope live in pyproject.toml — rules in
+      # [tool.ruff.lint], scope via ruff's own repo walk (it honours
+      # .gitignore and [tool.ruff] exclude). Passing `.` rather than a
+      # hand-written directory list is what keeps this command and the one
+      # in docs/design/lint-gate.md from drifting apart, and it is what
+      # puts skills/skill-creator/ — which ships inside the wheel — under
+      # the gate. Rules: E9/F401/F402/F405/F811/F821, with F401 exempted
+      # for agentao/. See docs/design/lint-gate.md.
+      - name: ruff check
+        run: uv run --locked --python 3.12 --only-group dev ruff check .
+
+  # The developer guide is otherwise built only by deploy-developer-guide.yml,
+  # on pushes to main, so a PR that breaks it is found after the merge. It is
+  # built with `ignoreDeadLinks: true`, and VitePress never checks anchors, so
+  # a broken `#anchor` deploys cleanly: 90 had accumulated before #452/#453.
+  # So had 34 links to pages the site lacks, most of them relative links out
+  # of the site (`../../../docs/…`) that work only when read on GitHub. The
+  # check reads the built HTML, so the slugs are VitePress's own.
+  #
+  # On every PR, with no `paths:` filter: about 40 s of runner time in
+  # parallel with jobs that take two to three minutes, and a path-filtered
+  # job that is later made required leaves PRs it skipped waiting forever.
+  guide-anchors:
+    name: Developer guide · build + links
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: developer-guide
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: developer-guide/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build VitePress site
+        run: npm run docs:build
+
+      # Standard library only: the runner's python3, no project install.
+      - name: Check every page and #anchor link against the built site
+        run: python3 ../scripts/check_guide_anchors.py .
+
+  # ─────────────────────────────────────────────────────────────
+  # Job 1 · Unit tests across Python 3.10 / 3.11 / 3.12
+  # ─────────────────────────────────────────────────────────────
+  test:
+    name: Test · Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Install Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install dependencies (with cli/web/i18n/playwright extras for extra-dependent unit tests)
+        # Default unit tests import agentao.cli.AgentaoCLI / web fetch tool /
+        # rjieba memory paths, which after the P0.9 dependency split live
+        # in optional extras. Install them so the existing test
+        # surface still resolves; the core-only contract is separately
+        # validated by the smoke job and tests/test_dependency_split.py.
+        #
+        # [playwright] is here for one test — the API-drift guard in
+        # tests/test_web_fetch_playwright_fallback.py, which introspects the
+        # real Playwright signatures rather than a fake. It importorskips
+        # without the extra, so omitting it would silently retire the guard.
+        # Note this installs the Python package only; no browser binary is
+        # downloaded, and no test launches Chromium.
+        run: uv sync --locked --python ${{ matrix.python-version }} --extra cli --extra web --extra i18n --extra playwright
+
+      # `--durations=20` on one interpreter only: it reports the slowest tests,
+      # which is the data for deciding where CI time goes. One report per run
+      # is enough, and the other two jobs' logs stay as they were.
+      # In parallel on pull requests, serial on pushes to main. A PR's run is
+      # the one a merge waits for, and these serial jobs set its wall clock
+      # in 12 of 16 runs measured (2026-10-07), so they go parallel there
+      # (`logical`: see the Windows job). A push to main keeps the suite's
+      # fixed-order run (#251): an order-dependent failure that xdist's
+      # distribution hides still shows up, one merge later. If one does,
+      # fix it on main rather than reverting the PR.
+      - name: Run tests
+        run: uv run --locked --python ${{ matrix.python-version }} python -m pytest tests/ -m "not slow and not mypy" -v --tb=short ${{ matrix.python-version == '3.12' && '--durations=20' || '' }} ${{ github.event_name == 'pull_request' && '-n logical' || '' }}
+
+      # `[i18n]` installs rjieba on every CI platform, so the tests that need
+      # the real jieba (the fallback backend on PyPy, Windows on ARM64, ...)
+      # skip above. Run them once more with jieba added, and fail if any
+      # still skips for want of it.
+      - name: Run the memory-recall tests on the jieba backend
+        if: matrix.python-version == '3.12'
+        run: |
+          uv run --locked --python 3.12 --with jieba==0.42.1 python -m pytest tests/test_retriever.py -v --tb=short -rs | tee jieba-tests.log
+          ! grep -E "SKIPPED.*jieba" jieba-tests.log
+
+  # ─────────────────────────────────────────────────────────────
+  # Job 1a · Windows
+  # ─────────────────────────────────────────────────────────────
+  # The first Windows coverage this repository has ever had. Everything above
+  # runs on ubuntu, so every Windows-only path — path separators, `%COMSPEC%`,
+  # `list2cmdline`, the console encoding — had been shipped unmeasured.
+  #
+  # It is also where PowerShell support is actually exercised: discovery, the
+  # `-EncodedCommand` launch, the exit-code trailer, the console encoding and
+  # the CLIXML unwrapping are all Windows facts, and everywhere else they can
+  # only be asserted as shapes.
+  #
+  # Two shards per interpreter (`--shard I/2`, tests/conftest.py): this job set
+  # the whole run's wall clock, at 150-270 s. The split is per test, by a hash
+  # of its node id, so the shards cannot overlap or miss a test whatever each
+  # one collects (tests/test_ci_sharding.py). `windows-result` below reports
+  # under this job's old name, which the branch ruleset requires.
+  windows:
+    name: Test · Windows · Python ${{ matrix.python-version }} · shard ${{ matrix.shard }}/2
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+        shard: [1, 2]
+
+    # The shell and PowerShell modules, run on their own first (see the step
+    # below) and then left out of the full suite, which used to run them a
+    # second time. One list, so the two steps cannot drift apart.
+    env:
+      SHELL_TESTS: >-
+        tests/test_shell_spec.py tests/test_shell_config.py
+        tests/test_shell_tool_shell_dialect.py tests/test_explicit_shell_path.py
+        tests/test_powershell_discovery.py tests/test_powershell_launch.py
+        tests/test_powershell_floor.py tests/test_powershell_output.py
+        tests/test_powershell_lowering.py tests/test_windows_launch_matrix.py
+        tests/test_shell_output_bound.py
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Install Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install dependencies (same extras as the ubuntu test job)
+        run: uv sync --locked --python ${{ matrix.python-version }} --extra cli --extra web --extra i18n --extra playwright
+
+      # The tests' temp files go on the D: drive, where the checkout already is,
+      # instead of %TEMP% on C:. Under xdist, the modules that write SQLite files
+      # into tmp_path had run 5-6x slower than serially, while a CPU-bound one
+      # barely moved: disk contention on C:. Measured on both interpreters, the
+      # full suite went 142 s -> 82 s, and test_memory_manager.py 40 s -> 1.4 s.
+      # Not Defender: the runner image turns real-time scanning off.
+      #
+      # GITHUB_ENV rather than a job-level `env:`, which cannot read `runner.temp`.
+      - name: Put the temp directory on the D drive
+        run: |
+          Write-Host "TEMP was $env:TEMP"
+          Add-Content -Path $env:GITHUB_ENV -Value "TEMP=$env:RUNNER_TEMP"
+          Add-Content -Path $env:GITHUB_ENV -Value "TMP=$env:RUNNER_TEMP"
+
+      - name: Report the interpreters and temp directory this runner has
+        # The launch-matrix tests measure real interpreters. Printing what is
+        # present makes a skip legible: a green run that quietly skipped every
+        # measurement looks identical to one that made them.
+        run: |
+          uv run --locked --python ${{ matrix.python-version }} python -c "import shutil, tempfile; print('pwsh:', shutil.which('pwsh')); print('powershell:', shutil.which('powershell')); print('cmd:', shutil.which('cmd')); print('bash:', shutil.which('bash')); print('tempdir:', tempfile.gettempdir())"
+
+      # Two steps, so a red run is readable. The shell modules are written for
+      # Windows and are expected to pass; failing the first step means the
+      # shell support is broken, and failing only the second means something
+      # else in the suite met Windows.
+      - name: Run the shell and PowerShell tests
+        run: |
+          $tests = $env:SHELL_TESTS -split '\s+' | Where-Object { $_ }
+          uv run --locked --python ${{ matrix.python-version }} python -m pytest -v --tb=short --shard ${{ matrix.shard }}/2 @tests
+
+      # In parallel (pytest-xdist), because this job is the one the whole run
+      # waits for: the suite spends most of its time waiting on subprocesses
+      # and timers, and Windows process creation makes each of those slower.
+      # `logical` rather than `auto`: `auto` switches to physical cores
+      # whenever psutil is importable, which is half the runner's vCPUs.
+      # The ubuntu test jobs run serially on pushes to main, so the suite still
+      # has a fixed-order run there. The shell modules ran in the step above, so they are
+      # ignored here. `--durations=20` reports the slowest tests on Windows,
+      # where per-test times are otherwise invisible under xdist.
+      - name: Run the full suite
+        run: |
+          $ignore = $env:SHELL_TESTS -split '\s+' | Where-Object { $_ } | ForEach-Object { "--ignore=$_" }
+          uv run --locked --python ${{ matrix.python-version }} python -m pytest tests/ -m "not slow and not mypy" -v --tb=short -n logical --durations=20 --shard ${{ matrix.shard }}/2 @ignore
+
+  # The checks the branch ruleset requires are named per interpreter, not per
+  # shard. `always()` so this job runs, and fails, when a shard failed or was
+  # cancelled: a required check that is skipped counts as passed.
+  windows-result:
+    name: Test · Windows · Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    needs: windows
+    if: always()
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - name: Every Windows shard passed
+        run: test "${{ needs.windows.result }}" = success
+
+  # ─────────────────────────────────────────────────────────────
+  # Job 1a · macOS — the sandbox-exec backend
+  # ─────────────────────────────────────────────────────────────
+  # The only built-in OS sandbox is macOS sandbox-exec, and every test that
+  # runs a real profile is gated on darwin. Before this job no CI runner was a
+  # Mac, so those tests had never run anywhere but a maintainer's laptop.
+  #
+  # Scoped to the sandbox, path-policy and shell modules rather than the full
+  # suite: that is what only a Mac can check (test_path_policy.py has a
+  # case-insensitive-volume test that skips on Linux), and the full suite
+  # already runs on Linux and Windows.
+  macos:
+    name: Test · macOS sandbox · Python 3.12
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Install Python 3.12
+        run: uv python install 3.12
+
+      - name: Install dependencies (same extras as the ubuntu test job)
+        run: uv sync --locked --python 3.12 --extra cli --extra web --extra i18n --extra playwright
+
+      # The integration tests depend on both facts; printing them makes a red
+      # run readable without re-running it.
+      - name: Report sandbox-exec and SIP on this runner
+        run: |
+          sw_vers
+          command -v sandbox-exec
+          csrutil status || true
+
+      - name: Run the sandbox and shell tests
+        run: >
+          uv run --locked --python 3.12 python -m pytest -v --tb=short
+          tests/test_sandbox_policy.py
+          tests/test_path_policy.py
+          tests/test_shell_tool_shell_dialect.py
+          tests/test_shell_output_bound.py
+
+  # ─────────────────────────────────────────────────────────────
+  # Job 1b · MCP SDK compatibility across both supported majors
+  # ─────────────────────────────────────────────────────────────
+  # The lockfile pins one mcp version, so the `test` job above can only ever
+  # exercise that one. agentao supports both majors (see agentao/mcp/_compat.py)
+  # and the 1.x/2.x differences are exactly the kind that a single-version run
+  # cannot see: renamed wire fields, httpx vs httpx2, timedelta vs float
+  # timeouts, and a transport tuple that lost an element in 2.0. Each of those
+  # passed a green suite on one major while being fatal on the other.
+  #
+  # Specs, not just pins: `>=1,<2` and `>=2,<3` track whatever upstream ships
+  # next, so a future 1.x/2.x release that breaks the shim fails here rather
+  # than in a user's install. The `==1.26.0` entry guards the declared floor.
+  mcp-compat:
+    name: MCP SDK · ${{ matrix.mcp-spec }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mcp-spec: ["mcp==1.26.0", "mcp>=1,<2", "mcp>=2,<3"]
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Install dependencies
+        run: uv sync --locked --python 3.12 --extra cli --extra web --extra i18n
+
+      - name: Override the locked MCP SDK
+        # `--upgrade-package mcp` is load-bearing: without it uv keeps any
+        # installed version that already satisfies the spec, and the locked
+        # 2.x does satisfy `>=2,<3` — so that leg silently re-tested the lock
+        # and never saw 2.1 or 2.2. Scoped to mcp: everything else stays at the
+        # lock unless the new mcp requires otherwise (2.x moves `mcp-types`
+        # in step with it).
+        run: uv pip install --python 3.12 --upgrade-package mcp "${{ matrix.mcp-spec }}"
+
+      - name: Report the resolved version
+        # Printed so a failure log says which release actually broke.
+        run: uv run --no-sync --python 3.12 python -c "import importlib.metadata as m; print('mcp ==', m.version('mcp'))"
+
+      - name: Run the MCP boundary tests
+        # Name-selected rather than a file list so tests added later are picked
+        # up automatically. The full suite already runs under the locked
+        # version in the `test` job; this job's value is the SDK boundary.
+        run: uv run --no-sync --python 3.12 python -m pytest tests/ -k mcp -v --tb=short
+
+  # ─────────────────────────────────────────────────────────────
+  # Job 2 · Build wheel + sdist, verify metadata with twine
+  # ─────────────────────────────────────────────────────────────
+  build:
+    name: Build distribution
+    runs-on: ubuntu-latest
+    # No `needs`, deliberately. This job used to wait for `test` and
+    # `mcp-compat` so that a wheel broken on one MCP major "should not be
+    # publishable" — but nothing publishes this job's wheel. publish.yml and
+    # publish-testpypi.yml each build and test their own from the checkout.
+    # The wait gated nothing; it only ran build + smoke in series behind the
+    # test jobs. A failing test still fails the run.
+    #
+    # The `dist` artifact for `smoke` comes from `package` below, not from
+    # here. A job's dependents wait for all of it, and this one spends ~85 s
+    # on the clean-install suite, so `smoke` used to start at ~105 s. Each job
+    # builds its own wheel from the same checkout with the same `uv build`
+    # (~2 s), and both run from t=0. The ruleset requires this job by name.
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Build wheel and sdist
+        run: uv build
+
+      - name: Check dist metadata with twine
+        run: uvx twine check dist/*
+
+      - name: Install Python 3.12
+        run: uv python install 3.12
+
+      # The same extras as the ubuntu test job: `-m slow` still *collects* the
+      # whole suite before deselecting, and 13 modules import readchar / rich
+      # at module scope. A core-only sync fails collection with exit 2 and
+      # never reaches a single slow test.
+      - name: Install dependencies (dev group for pytest, extras for collection)
+        run: uv sync --locked --python 3.12 --extra cli --extra web --extra i18n --extra playwright --group dev
+
+      # The `slow` marker is excluded from every other pytest run in this file,
+      # so until now nothing ran these at all — the P0.7 roadmap always meant
+      # them to run in the job that builds the wheel, which is this one. They
+      # need dist/*.whl, so they cannot move to the `test` job.
+      #
+      # Pinned to 3.12 deliberately: tests/data/full_extras_baseline.txt is a
+      # dependency closure for one interpreter, and a version-gated backport
+      # would make 3.10's closure legitimately different.
+      # In parallel: each of these tests builds its own venv under its own
+      # tmp_path and pip-installs the wheel into it (6-14 s apiece), so they
+      # share nothing, and run serially they were almost all of this job.
+      # Measured locally: 254 s serial, 73 s with four workers.
+      - name: Clean-install suite against the built wheel (-m slow)
+        run: uv run --locked --python 3.12 python -m pytest -m slow -v --tb=short -n logical
+
+  # ─────────────────────────────────────────────────────────────
+  # Job 2a · The wheel and sdist that `smoke` installs
+  # ─────────────────────────────────────────────────────────────
+  package:
+    name: Package · wheel + sdist
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Build wheel and sdist
+        run: uv build
+
+      - name: Check dist metadata with twine
+        run: uvx twine check dist/*
+
+      - name: Upload dist artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  # ─────────────────────────────────────────────────────────────
+  # Job 3 · Install from wheel, verify imports + CLI entry point
+  # ─────────────────────────────────────────────────────────────
+  smoke:
+    name: Smoke · Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Download dist artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install wheel into a clean environment (core only)
+        run: pip install dist/*.whl
+
+      - name: Core-only embed construct (P0.9 — no [cli]/[web]/[i18n] extras)
+        run: |
+          python -c "
+          import tempfile
+          from pathlib import Path
+          from agentao import Agentao
+          from agentao.llm import LLMClient
+          from agentao.transport import NullTransport
+          agent = Agentao(
+              working_directory=Path(tempfile.mkdtemp()),
+              llm_client=LLMClient(api_key='dummy', base_url='http://localhost:1', model='dummy'),
+              transport=NullTransport(),
+              project_instructions='hi',
+          )
+          try:
+              print('Core-only construct OK')
+          finally:
+              agent.close()
+          "
+
+      - name: Add [cli] extra for CLI surface checks
+        run: |
+          # Glob expansion happens in the shell, not in pip — so resolve
+          # the concrete wheel path first and then append the extra.
+          WHEEL=$(ls dist/agentao-*.whl)
+          pip install "${WHEEL}[cli]"
+
+      - name: Import check — package and public API
+        run: |
+          python -c "
+          import agentao
+          print('version:', agentao.__version__)
+          from agentao import Agentao, SkillManager
+          print('Public API OK')
+          "
+
+      - name: PEP 561 — py.typed marker present in installed package
+        run: python -c "from importlib.resources import files; assert files('agentao').joinpath('py.typed').is_file(), 'py.typed missing'; print('py.typed OK')"
+
+      - name: Embedded-construct smoke (matches README "Embed in 30 lines")
+        run: |
+          python -c "
+          import tempfile
+          from pathlib import Path
+          from agentao import Agentao
+          from agentao.llm import LLMClient
+          from agentao.transport import NullTransport
+          agent = Agentao(
+              working_directory=Path(tempfile.mkdtemp()),
+              llm_client=LLMClient(api_key='dummy', base_url='http://localhost:1', model='dummy'),
+              transport=NullTransport(),
+          )
+          try:
+              print('Embedded construct OK')
+          finally:
+              agent.close()
+          "
+
+      - name: Import check — CLI entry point importable
+        run: python -c "from agentao.cli import entrypoint; print('CLI entrypoint OK')"
+
+      - name: Verify agentao command is on PATH
+        run: python -c "import shutil; assert shutil.which('agentao'), 'agentao not found on PATH'; print('agentao on PATH OK')"
+
+      - name: Verify bundled skills are discoverable after install
+        run: |
+          python -c "
+          from pathlib import Path
+          import agentao.skills.manager as m
+          bundled = m._BUNDLED_SKILLS_DIR
+          assert bundled.exists(), f'Bundled skills dir missing: {bundled}'
+          skills = [d.name for d in bundled.iterdir() if d.is_dir()]
+          assert 'skill-creator' in skills, f'skill-creator not found in {bundled}: {skills}'
+          print('Bundled skills OK:', skills)
+          "
+
+  # ─────────────────────────────────────────────────────────────
+  # Job 4 · Embedding examples (P0.6) — each runs its own smoke
+  # ─────────────────────────────────────────────────────────────
+  examples:
+    name: Examples · ${{ matrix.example }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        example:
+          - fastapi-background
+          - pytest-fixture
+          - jupyter-session
+          - slack-bot
+          - wechat-bot
+          - tool-injection
+          - protocol-injection
+          - anthropic-wire
+          - openai-responses-wire
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Install Python 3.12
+        run: uv python install 3.12
+
+      - name: Sync example dependencies (with dev extras)
+        working-directory: examples/${{ matrix.example }}
+        # ``--locked``: a stale ``uv.lock`` fails here instead of being quietly
+        # re-resolved. Every example's lock went stale when ``anthropic``
+        # became a core dependency, and nothing noticed — a user who installs
+        # ``--frozen`` from such a lock gets an agentao that cannot import it.
+        # The lock records agentao as an editable path with no version, so a
+        # release bump does not trip this; a dependency change does, and the
+        # remedy is ``uv lock`` in each example directory.
+        run: uv sync --locked --python 3.12 --extra dev
+
+      - name: Run example smoke
+        working-directory: examples/${{ matrix.example }}
+        env:
+          PYTHONPATH: .
+        run: uv run --locked --python 3.12 pytest tests/ -v --tb=short

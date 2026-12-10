@@ -1,0 +1,69 @@
+# The distributions `pip install agentao[full]` pulls in, one PEP 503 name per
+# line. Names only: the closure's *versions* float by design (pyproject declares
+# floors, not pins), so comparing them makes the test fail on any upstream
+# release with nothing wrong in-tree — and buries a real membership change in
+# the noise. See tests/test_dependency_split.py for the reasoning.
+#
+# This is a closure for ONE interpreter: Python 3.12, which is what CI pins for
+# the slow job. A version-gated backport (exceptiongroup on 3.10, say) would
+# make 3.10's answer legitimately different.
+#
+# Refresh:  uv build && uv run pytest tests/test_dependency_split.py -m slow
+annotated-types
+anthropic
+anyio
+attrs
+beautifulsoup4
+certifi
+cffi
+charset-normalizer
+click
+cryptography
+docstring-parser
+filelock
+greenlet
+h11
+httpcore
+httpcore2
+httpx
+httpx2
+idna
+jinja2
+jiter
+jsonschema
+jsonschema-specifications
+markdown-it-py
+markupsafe
+mcp
+mcp-types
+mdurl
+openai
+opentelemetry-api
+playwright
+prompt-toolkit
+pycparser
+pydantic
+pydantic-core
+pygments
+pyjwt
+python-dotenv
+python-multipart
+pyyaml
+readchar
+referencing
+regex
+requests
+rich
+rjieba
+rpds-py
+sniffio
+soupsieve
+sse-starlette
+starlette
+tiktoken
+truststore
+typing-extensions
+typing-inspection
+urllib3
+uvicorn
+wcwidth
