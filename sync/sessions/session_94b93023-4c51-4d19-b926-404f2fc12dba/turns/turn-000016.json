@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "16",
+  "completed_at": "2026-12-14T09:06:14.083Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "我的意思是你找的27b尺寸太小了，可以找大一点的模型，因为目前是在4090的内网上两张卡跑的。",
+  "response": "明白了，那就不看 27B。你们现在双 4090 已经在跑的档位，换到 27B 没有明显升级意义。\n\n## 我的首选：Qwen3.5-397B-A17B 海光 FP8 版\n\n具体型号：\n\n```text\nhygon/Qwen3.5-397B-A17B-Channel-FP8-w8a8\n```\n\n建议部署：\n\n```text\n卡 0–3：Qwen3.5-397B-A17B FP8，SGLang，TP=4\n卡 4：Qwen3-ASR-1.7B，主叫\n卡 5：Qwen3-ASR-1.7B，被叫\n卡 6–7：备用、压测或运行其他模型\n```\n\n### 推荐理由\n\n- **明确的模型档位升级**：397B 总参数、17B 激活参数的 MoE，不是简单从 27B 升到 35B。\n- **显存利用合理**：海光文档给出了 BW1100 144 GiB 上的 **4 卡 FP8** 配置，不需要 BF16 TP=8 把整机占满。\n- **和现有环境接近**：远端已有 SGLang 0.5.18 + DTK 26041，海光文档正好提供了这个模型在 **SGLang 0.5.18、TP=4** 下的启动配置。\n- **ASR 完全独立**：两路 Qwen3-ASR-1.7B 各有自己的卡，不需要再和 LLM 抢剩余显存。\n\n依据是[海光 Qwen3.5 SGLang 部署文档](https://github.com/HYGON-AI/inference-cookbook-das/blob/main/docs/model-deployment/sglang/qwen3.5.md)。\n\n## 备选方案\n\n| 模型 | 部署方式 | 适合情况 |\n|---|---|---|\n| `Qwen3.5-122B-A10B` BF16 | BW1100，TP=4 | 不想第一次就上 397B，或希望用 BF16 做结果对照 |\n| `Qwen3.8-Flash-Next` FP8 | BW1100，TP=2，vLLM 0.28.1 | 更看重新一代模型，并愿意升级 DTK 2610、处理更复杂的启动配置 |\n| `Qwen3.5-397B-A17B` BF16 | BW1100，TP=8 | 想做 BF16 对照，但会占满八卡，不利于 ASR 隔离 |\n\n我的排序是：**397B FP8 TP4 作为主选，122B BF16 TP4 作为对照**。122B 可以帮判断 FP8 是否影响你们业务的 JSON、证据抽取和标签质量。\n\n需要明确：397B 模型尚未在远端实际下载和运行，当前推荐依据是海光的明确适配配置。正式替换前，仍应选同一批真实业务任务，对比 DeepSeek 与 Qwen 的标签准确率、证据完整性、JSON 通过率和响应时间。"
+}
