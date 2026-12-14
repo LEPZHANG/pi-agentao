@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "5",
+  "completed_at": "2026-12-14T07:37:16.179Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-q1brhiyu:failed\" category=\"task\" type=\"task.failed\" source_kind=\"background_task\" source_id=\"bash-q1brhiyu\">\nTitle: Background process failed\nSeverity: warning\nWall time: 1.236 seconds\n从 ModelScope 下载 Qwen3-ASR 和强制对齐模型到远端测试目录 failed.\n</notification>",
+  "response": "HF Mirror 实测约 4 MB/s，约为当前源的两倍。我会停止仅用于本次下载的临时容器，改用 HF Mirror + 多线程下载；已下载的临时文件保留，不会清理其他数据。"
+}

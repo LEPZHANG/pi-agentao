@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "6",
+  "completed_at": "2026-12-14T07:46:52.275Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-odhh90os:failed\" category=\"task\" type=\"task.failed\" source_kind=\"background_task\" source_id=\"bash-odhh90os\">\nTitle: Background process failed\nSeverity: warning\nWall time: 785.062 seconds\n使用海光容器中的 ModelScope 下载 ASR 与对齐模型 failed.\n</notification>",
+  "response": "真实推理任务已启动。为后续 vLLM 对比测试做准备，我会在其独立环境补齐音频读取依赖；这与正在运行的 Transformers 环境分离，不会改变正在执行的测试。"
+}
