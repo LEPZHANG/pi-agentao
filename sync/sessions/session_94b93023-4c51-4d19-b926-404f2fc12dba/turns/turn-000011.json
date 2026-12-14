@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "11",
+  "completed_at": "2026-12-14T08:27:43.460Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "我就是有个担心，这个东西和deepseel4.1一起启动的话会oom吗，因为你测试的时候应该是没有DSV4.1在操作的，如果有操作的话，大概什么样的是用情况下会oom呢",
+  "response": "你的担心是对的：**最初测试时 DeepSeek-V4.1 已加载并占用显存，但没有计算负载。**后来我补做了真实重叠请求，结论更明确了：\n\n> **DeepSeek 轻载 + ASR 短音频可以共存，没有 OOM；但余量很小，高并发、长上下文或长音频时存在明显风险，不能直接认为生产安全。**\n\n## 实际并发测试结果\n\n现有 DeepSeek 服务确认为：\n\n- `DeepSeek-V4.1-Flash-1017`，FP8，TP=8，八张卡都使用。\n- `mem-fraction-static=0.85`，但实际情况是八卡总占用达到 **94–98%**，说明静态缓存之外还有图运行、激活和临时缓冲开销。\n- 配置允许最高 128 并发。\n\n在 7 号卡上同时运行：\n\n- DeepSeek：**94 个依次执行的短请求，不是 94 并发**。\n- ASR：vLLM 连续完成英语、吴语、粤语三条转写。\n- 结果：**全部成功，没有 OOM**。\n- 7 号卡最低剩余显存：**1892 MiB，约 1.85 GiB**。\n\n另一个 Transformers + DeepSeek 轻载测试也没有 OOM，但出现了 `no kernel image` 内核错误。因此，**不 OOM 不等于运行稳定**；本次 vLLM 路径通过了验证。\n\n## 哪些使用情况容易 OOM\n\n| 使用情况 | 风险判断 |\n|---|---|\n| DeepSeek 空闲或少量短请求 + ASR 短音频 | 已实测可运行 |\n| DeepSeek 高并发、长提示词、长输出 | 风险高，动态激活和临时缓冲可能吃掉剩余显存 |\n| ASR 长音频、`max_model_len=16384`、批量对齐 | 风险高，KV Cache 和对齐激活明显增加 |\n| 同一张卡同时跑两路完整 ASR + Aligner | 当前空余显存下大概率不足 |\n| 两个模型同时启动、做显存分析和 JIT 预热 | 可能出现比稳态更高的瞬时占用 |\n| 在 2 号卡启动完整 ASR | 当前仅剩约 2.9 GiB，基本不够 |\n| 直接沿用原 ASR 的 `gpu_memory_utilization=0.45` | **非常危险**，144 GiB 卡上目标约为 65 GiB，不适合当前共享方式 |\n\n特别是长上下文：这次 vLLM 在 4096 长度下使用 512 MiB KV 缓存；如果恢复到项目当前的 16384，KV 需求可能增加到约 1.8 GiB，再叠加对齐器和 DeepSeek 活跃时的开销，当前仅剩的 1.85 GiB 余量很容易被打穿。相关原配置在 `tianji/asr/server/qwen3asr_server.py:51`。\n\n## 我的生产建议\n\n- **最稳妥：ASR 使用独立显卡或独立机器。**\n- 必须共享时，让 ASR 所在卡在启动前至少保留：\n  - 短音频、单请求：**建议 ≥12 GiB**；\n  - 长音频、Aligner、更大上下文：**建议 ≥16 GiB**。\n- 当前 7 号卡只有约 8.2 GiB 空闲，虽然轻载测试通过，但**不属于安全余量**。\n- 下调 DeepSeek 的 `mem-fraction-static`，目标应是实际留出足够显存，而不是只看名义比例；这会减少 DeepSeek 的 KV 容量，需要同步评估其并发能力。\n- ASR 侧保持单请求、对齐 batch=1，并限制 KV Cache；不要让 A/B 两路挤在同一张卡。\n- 增加准入控制：显存不足或 DeepSeek 高负载时，让 ASR 排队，而不是强行启动。\n\n我没有对现有服务做 128 并发压力测试，避免影响正常业务。测试后 DeepSeek 健康检查仍为 HTTP 200，也没有遗留 ASR 推理进程。\n\n详细结果保存在：\n\n- `/opt/storage/data1/zfs/asr_test/results/ds-asr-vllm-concurrency-summary.json`\n- `/opt/storage/data1/zfs/asr_test/results/ds-asr-vllm-concurrent.json`\n\n**一句话结论：现在这台机器上“轻载共存”已经验证可行，但“高负载稳定共存”还没有保障；要上线，先预留显存并做真实业务压力测试。**"
+}
