@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "12",
+  "completed_at": "2026-12-14T08:34:25.055Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "https://github.com/HYGON-AI/inference-cookbook-das，因为我的音频还有主叫和被叫，所以需要启两张卡，根据海光他们的文档，你建议启哪个模型",
+  "response": "选型上我会优先区分两件事：两张卡应当做“两路独立的单卡实例”，而不是把一个 ASR 模型做 TP=2；另外，0.6B 虽然更省显存，但是否值得牺牲方言准确率，要看海光文档和你们样本实测。"
+}
