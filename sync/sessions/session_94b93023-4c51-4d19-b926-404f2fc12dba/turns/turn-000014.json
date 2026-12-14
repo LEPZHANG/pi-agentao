@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "14",
+  "completed_at": "2026-12-14T08:58:56.823Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "我说的是把deepseek给换了，千问的不能换",
+  "response": "抱歉，刚才理解反了。你的目标是：\n\n- **ASR 不动**：两张卡分别运行 `Qwen3-ASR-1.7B`，负责主叫和被叫。\n- **替换 DeepSeek-V4.1**：选择一个千问 LLM，负责标签匹配、发现标签、摘要等任务。\n\n## 我的首选：Qwen3.8-27B BF16\n\n建议拓扑：\n\n```text\n2 张 BW1100：Qwen3-ASR-1.7B × 2（主叫 / 被叫，各自 TP=1）\n1 张 BW1100：Qwen3.8-27B BF16（vLLM，TP=1）\n其余 5 张：用于第二个 LLM 实例、压测或备用\n```\n\n理由：\n\n- [海光 Qwen3.8 文档](https://github.com/HYGON-AI/inference-cookbook-das/blob/main/docs/model-deployment/vllm/qwen3.8.md)给出了 `Qwen3.8-27B` 在 **144 GiB BW1100 单卡、vLLM、TP=1** 的配置。\n- Qwen3.8 面向长上下文、推理和工具调用，适合你们的长通话文本、标签证据和结构化 JSON 输出。\n- 单卡就能运行，不会像当前 DeepSeek TP=8 那样把八张卡全部占满。\n- 项目现有 OpenAI 兼容 Provider 不需要重写，切换 `base_url` 和模型名即可；代码也已支持 Qwen 的 `enable_thinking=false`，避免结构化抽取时思考内容耗尽输出额度：`tianji/src/salesvoice/providers/llm/openai_compat.py:201`。\n\n## 两个备选\n\n| 模型 | 卡数（海光文档） | 适合场景 |\n|---|---:|---|\n| **Qwen3.6-35B-A3B BF16** | BW1100 144 GiB，单卡 | MoE，总参数 35B、激活约 3B，更偏向推理速度和吞吐 |\n| **Qwen3.8-Flash-Next Channel FP8** | BW1100 144 GiB，2 卡 vLLM | 希望获得更高模型能力，同时仍给两路 ASR 留卡 |\n\n其中，[Qwen3.6-35B-A3B](https://github.com/HYGON-AI/inference-cookbook-das/blob/main/docs/model-deployment/vllm/qwen3.6.md)可以作为延迟优先的对比对象；Qwen3.8-Flash-Next 涉及更复杂的量化、Mamba/Engram 和 NUMA 配置，不建议作为第一次替换的首选。\n\n不建议再选需要 TP=8 的大模型，例如 Qwen3.8-Flash-Next BF16 或 Qwen3.5-397B-A17B BF16，否则又会把八张卡全部占掉。\n\n## 上线时需要注意\n\n- 海光最新标准组合是 **vLLM 0.28.1 + DTK 2610 + Python 3.12**。目前远端的 vLLM 0.25.1 只实测过 ASR，**Qwen3.8-27B 还没有在这台机器上实测**。\n- 替换前用同一批业务数据对比 DeepSeek 和 Qwen：\n  - JSON Schema 通过率；\n  - 标签命中和证据准确率；\n  - 发现标签质量、摘要质量；\n  - 单请求延迟、并发失败率。\n- 第一次部署建议先关闭思考、限制并发，再逐步放开，不直接照搬文档中的 `max-num-seqs 64`。\n\n**一句话：ASR 保持 Qwen3-ASR-1.7B 双卡不变，DeepSeek 优先换成单卡运行的 Qwen3.8-27B BF16；如果实测更重视速度，再对比单卡 Qwen3.6-35B-A3B。**"
+}
