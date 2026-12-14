@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "2",
+  "completed_at": "2026-12-14T05:52:15.167Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "tianji-product-video-口播稿.md 这个帮我改一个doc和一个srt\nAttached file \"tianji-product-video-口播稿.md\" (text/markdown, 2348 bytes): /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/attachments/f_29c4234f-f405-4b4b-aa86-5fb9595ffa97-tianji-product-video-口播稿.md — open it with the Read tool",
+  "response": "已生成并校验，原口播内容未改，只调整了 Word 排版和字幕断句：\n\n- Word 兼容版：`tianji-product-video-口播稿.doc`\n- Word 编辑版：`tianji-product-video-口播稿.docx`\n- 字幕文件：`tianji-product-video-口播稿.srt`\n\nSRT 共 **36 条字幕**，UTF-8 编码，总时长 **04:30**，已检查编号、时间顺序和正文完整性。\n\n注意：时间轴是根据稿件估算的，正式配音或剪辑完成后，还需要按实际语速微调。"
+}
