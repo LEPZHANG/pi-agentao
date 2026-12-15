@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "58",
+  "completed_at": "2026-12-15T09:24:47.905Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-zt2cp82j:completed\" category=\"task\" type=\"task.completed\" source_kind=\"background_task\" source_id=\"bash-zt2cp82j\">\nTitle: Background process completed\nSeverity: info\nWall time: 225.825 seconds\nBash: setsid -w env DISPLAY=:0 SSH_ASKPASS=\"$PWD/.bw1100-askpass.s… completed.\n</notification>",
+  "response": "wheel 已完整上传。接下来改用这个本地 wheel 安装 `uv` 和 Python 3.13；旧的远端 pip 下载任务会停止，避免重复写入环境。"
+}
