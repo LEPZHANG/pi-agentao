@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "42",
+  "completed_at": "2026-12-15T09:03:27.794Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-s34d3nkz:completed\" category=\"task\" type=\"task.completed\" source_kind=\"background_task\" source_id=\"bash-s34d3nkz\">\nTitle: Background process completed\nSeverity: info\nWall time: 1045.870 seconds\n上传精选的 154 MiB 天玑源码与迁移组件并校验 completed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-s34d3nkz/output.log\" bytes=\"773\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-s34d3nkz/output.log\n</output-file>\n</notification>",
+  "response": "环境安装和 PostgreSQL 镜像拉取已并行启动。四语种测试会复用已上传的英语、吴语、粤语公开样本，再从本地 AISHELL 公开数据中选一条普通话样本，不使用客户录音。"
+}

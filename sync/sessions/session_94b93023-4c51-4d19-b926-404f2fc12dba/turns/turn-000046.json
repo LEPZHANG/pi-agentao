@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "46",
+  "completed_at": "2026-12-15T09:09:43.907Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-6aky8ofb:killed\" category=\"task\" type=\"task.killed\" source_kind=\"background_task\" source_id=\"bash-6aky8ofb\">\nTitle: Background process killed\nSeverity: warning\nWall time: 1478.957 seconds\n直接从 ModelScope 下载 BW1100 所需的 BGE-M3 was stopped. Reason: BGE ModelScope 下载仅 5–7 KiB/s，切换到 HF Mirror 并排除不需要的模型格式\n</notification>",
+  "response": "依赖和模型下载都还在正常进行。我补齐天玑自身的启停与回滚脚本：后续服务会按 PID 启停，不使用宽泛的 `pkill`，切换失败时可以恢复原 DeepSeek 容器。"
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "41",
+  "completed_at": "2026-12-15T09:00:16.892Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "好的，1.tianji等下载完之后你直接配环境，启动服务，出错了自己解决，不用问我2.等到qwen的大模型下完了，那就把deepsek的模型给停了，启动qwen的大模型，然后再检测一下tianji接入qwen的模型是否成功3.然后拿asr的做转写测试，你随便找开源数据集找粤语，吴语，英语，普通话的文本进行测试，看能不能正常识别。这些操作你就都自己来好了。",
+  "response": "收到。我会按这个顺序自动处理：先完成天玑源码环境与数据库启动，再在 Qwen 下载完成后切换 DeepSeek、验证天玑接入，最后启动四实例 ASR，用开源普通话、粤语、吴语、英语样本做真实转写并保存结果。出错我会在授权范围内自行排查，不再逐项询问。"
+}
