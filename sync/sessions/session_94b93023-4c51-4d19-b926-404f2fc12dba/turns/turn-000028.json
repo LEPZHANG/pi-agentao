@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "28",
+  "completed_at": "2026-12-15T06:45:57.882Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "你把你检查到的日志发给我一下",
+  "response": "已整理成完整诊断文件，可直接转给设备厂商：\n\n**`edgevox-asr-diagnostic.log`**（335 行，约 22 KB）\n\n路径：`/home/lep/agents/labels/edgevox-asr-diagnostic.log`\n\n里面包含：\n\n- 当前系统与本次启动时间；\n- `lspci -nn` 设备列表；\n- `rknn-smi info` 错误；\n- 厂商工具的设备检测结果；\n- 本次启动的 PCIe/NPU 内核日志；\n- ASR worker 预加载失败日志；\n- 当前 `/asr/healthz` 返回内容。\n\n最关键的日志是：\n\n```text\nNo pcie-rkep devices found\nFailed to initialize rknnsmi\n```\n\n```text\nrk-pcie fe150000.pcie: PCIe Link Fail, LTSSM is 0x0, hw_retries=0\nrk-pcie fe150000.pcie: failed to initialize host\nrk-pcie fe170000.pcie: PCIe Link Fail, LTSSM is 0x0, hw_retries=0\nrk-pcie fe170000.pcie: failed to initialize host\nrk-pcie fe160000.pcie: PCIe Link Fail, LTSSM is 0x0, hw_retries=0\nrk-pcie fe180000.pcie: PCIe Link Fail, LTSSM is 0x0, hw_retries=0\n```\n\n```text\nstartup preload failed: model=ASR-1.7B\nerror=resident worker exited before ready: fail! ret=-10\n```\n\n```json\n{\n  \"status\": \"ok\",\n  \"ready\": false,\n  \"running\": false\n}\n```\n\n文件中已排除音频正文、热词内容和登录信息。"
+}
