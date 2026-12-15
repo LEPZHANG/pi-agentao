@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "33",
+  "completed_at": "2026-12-15T07:18:03.444Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "ok好的，预计要下载多长时间",
+  "response": "按刚刚实测的数据：\n\n- 模型总量：**170.78 GiB**\n- 已下载：**6.94 GiB（4.07%）**\n- 当前速度：约 **11 MiB/s**\n- 剩余：**163.84 GiB**\n\n估算结果：\n\n- 按最近速度：约 **4 小时 10 分钟**\n- 按全程平均速度：约 **4 小时 15 分钟**\n\n考虑网络波动，建议预留 **4–5 小时**。下载任务目前正常运行；中途如果连接中断，可以断点续传，但耗时会相应增加。"
+}
