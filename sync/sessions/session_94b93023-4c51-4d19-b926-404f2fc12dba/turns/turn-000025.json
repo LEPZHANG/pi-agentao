@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "25",
+  "completed_at": "2026-12-15T06:33:56.160Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "ready=false你这边能ssh上去修一下吗",
+  "response": "可以 SSH 处理，我已经实际做了诊断和可逆恢复尝试，但**目前没有修好，`ready=false` 仍存在**。阻塞点已经不是普通的 ASR 配置，而是 **RK1828 算力模块没有被系统识别到**。\n\n## 已确认的事实\n\n- ASR 配置要求使用 `device_id=0003:31:00.0`。\n- 当前 `lspci` 只能看到 PCI 桥和网卡，**没有 RK1828**。\n- 厂商工具 `pcie_upgrade_tool ld` 返回：\n  ```text\n  No pcie-rkep devices found\n  ```\n- `rknn-smi info` 返回：\n  ```text\n  Failed to initialize rknnsmi\n  ```\n- 内核启动日志里多个 PCIe 控制器出现：\n  ```text\n  PCIe Link Fail\n  ```\n- 厂商 `pcie-rkep` 驱动实际上已经注册；重复加载才出现 busy，因此不是简单“少装了一个驱动”。\n\n我执行了纯 PCI 重扫，仍然没有发现设备。继续重启 ASR 或点击“加载模型”，大概率只会重复 `ret=-10`。\n\n## 我做了哪些保护措施\n\n- 已备份当前配置到：\n  ```text\n  /home/pi/asr_standalone/backups/asr_configs.json.pre-fix-20261210-043546\n  ```\n- 没有修改 ASR 配置；\n- 没有升级固件；\n- 没有重启整机或 ASR 服务；\n- 没有动视频、人脸等其他服务。\n\n## 需要现场检查的地方\n\n1. 确认小盒子内实际安装了 RK1828 模块。\n2. 检查模块的供电、PCIe/M.2 连接或转接板连接。\n3. 如果模块是后来才插入的，按厂商要求**完整断电后再启动**，不要把热插拔当作默认支持。\n4. 启动后执行：\n   ```bash\n   lspci -nn\n   sudo rknn-smi info\n   sudo pcie_upgrade_tool ld\n   ```\n   目标是实际看到 RK1828/rkep 设备。\n\n**不要仅把 `device_id` 改成板载 RK3588 NPU**，当前模型包是 RK1828/RKNN3 专用，直接换设备类型并不能兼容。\n\n另外还发现 CardGuard、LLM Studio 等厂商工作目录缺失，但这是后续软件完整性问题；当前最先要解决的是硬件枚举。\n\n等现场恢复设备识别后，我可以继续 SSH 接管：重启 ASR worker、确认 `ready=true`，再跑一条真实音频验证转写和时间戳。"
+}
