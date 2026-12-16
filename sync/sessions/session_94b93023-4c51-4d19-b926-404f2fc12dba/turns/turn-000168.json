@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "168",
+  "completed_at": "2026-12-16T02:45:42.268Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "qianwen3.8的模型的地址和其他参数给我一下，我需要连接一下",
+  "response": "Qwen3.8 当前是 **OpenAI 兼容接口**，在 BW1100 本机或天玑服务器上这样配置：\n\n| 参数 | 值 |\n|---|---|\n| `base_url` | `http://127.0.0.1:30015/v1` |\n| `model` | `Qwen3.8-Flash-Next-Channel-INT8-w8a8` |\n| `api_key` | 不需要；SDK 强制要求时填 `EMPTY` |\n| 对话接口 | `POST /v1/chat/completions` |\n| 模型列表 | `GET /v1/models` |\n| 服务上下文 | `40960` tokens |\n| 天玑配置上下文 | `32768` tokens |\n| 建议 `max_tokens` | `4096` |\n| 服务并发上限 | `16` |\n| 推理选项 | `chat_template_kwargs={\"enable_thinking\": false}` |\n| 模型路径 | `/opt/storage/data1/zfs/asr_test/models-hf/Qwen3.8-Flash-Next-Channel-INT8-w8a8` |\n| 显卡 | 0–3 四卡，TP=4 |\n\n连接测试：\n\n```bash\ncurl http://127.0.0.1:30015/v1/models\n\ncurl http://127.0.0.1:30015/v1/chat/completions \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"Qwen3.8-Flash-Next-Channel-INT8-w8a8\",\n    \"messages\": [{\"role\": \"user\", \"content\": \"只回复 OK\"}],\n    \"temperature\": 0,\n    \"max_tokens\": 16,\n    \"chat_template_kwargs\": {\"enable_thinking\": false}\n  }'\n```\n\n注意：`/health` 成功时是 **HTTP 200、空正文**，这是正常的。\n\n**如果你要从自己的电脑连接**：当前服务只监听 `127.0.0.1`，不能直接用 `202.127.0.235:30015`。可先建立隧道：\n\n```bash\nssh -N -L 30015:127.0.0.1:30015 user@202.127.0.235\n```\n\n保持该窗口运行，然后你的电脑仍使用 `http://127.0.0.1:30015/v1`。如果需要免隧道、让内网其他机器直接访问，则还需要把 Qwen 监听地址改为 `0.0.0.0`，并配合内网访问控制。"
+}
