@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "171",
+  "completed_at": "2026-12-16T03:10:18.515Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "ok,那我现在连接tianji",
+  "response": "天玑已经接好 Qwen，不需要再修改模型配置。现在可以登录：\n\n- **管理台**：http://202.127.0.235:8777/console/\n- **情报大屏**：http://202.127.0.235:8777/screen/\n- **账号**：`admin`\n- **密码**：已同步到远端 `/opt/storage/data1/zfs/tianji/ADMIN_CREDENTIALS.txt`，并已验证可以登录。\n\n天玑内部继续走 `http://127.0.0.1:30015/v1` 调用 Qwen；主叫、被叫 ASR 分别使用 `8010`、`8011`，都已配置并验证。"
+}
