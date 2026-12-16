@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "177",
+  "completed_at": "2026-12-16T06:30:46.864Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-k3jnfqui:completed\" category=\"task\" type=\"task.completed\" source_kind=\"background_task\" source_id=\"bash-k3jnfqui\">\nTitle: Background process completed\nSeverity: info\nWall time: 291.371 seconds\n在 BW1100 安装精简稳定版 Hermes Agent CLI completed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-k3jnfqui/output.log\" bytes=\"7187\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-k3jnfqui/output.log\n</output-file>\n</notification>",
+  "response": "Qwen 的 64K 窗口已生效，服务也已就绪。现在只剩 Hermes 的真实读取结果。"
+}

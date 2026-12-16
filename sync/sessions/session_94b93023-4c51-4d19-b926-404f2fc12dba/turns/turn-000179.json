@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "179",
+  "completed_at": "2026-12-16T06:33:00.896Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-nyn1vwsk:completed\" category=\"task\" type=\"task.completed\" source_kind=\"background_task\" source_id=\"bash-nyn1vwsk\">\nTitle: Background process completed\nSeverity: info\nWall time: 424.324 seconds\n将 Qwen 上下文提升至 64K 并完成 Hermes 真实工具调用验收 completed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-nyn1vwsk/output.log\" bytes=\"1815\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-nyn1vwsk/output.log\n</output-file>\n</notification>",
+  "response": "**Hermes 个人助手已安装并接入 Qwen，真实工具调用验证通过。**\n\n- 版本：Hermes Agent `1.0.4` 稳定版\n- 安装目录：`/home/user/.hermes/hermes-agent`\n- 模型地址：`http://127.0.0.1:30015/v1`\n- 模型：`Qwen3.8-Flash-Next-Channel-INT8-w8a8`\n- 上下文：已提升至 **65536 tokens**，满足 Hermes 的 64K 最低要求\n- 配置：`/home/user/.hermes/config.yaml`\n- 当前使用**非流式模式**，已验证能调用 `read_file` 并正确返回测试标识\n\n使用：\n\n```bash\nssh user@202.127.0.235\nsource ~/.bashrc\nhermes\n```\n\n单次提问：\n\n```bash\nhermes chat -q \"你好，请介绍一下你能做什么\" --oneshot --reasoning none\n```\n\n当前保留了本机记忆、技能和助手能力；未启用浏览器控制、电脑控制及消息平台后台网关。天玑内部仍保留自己的 32768 上下文配置，不受这次调整影响。\n\n参考：[Hermes 项目](https://github.com/NousResearch/hermes-agent)、[配置文档](https://hermesagent.com/docs/user-guide/configuration)。"
+}
