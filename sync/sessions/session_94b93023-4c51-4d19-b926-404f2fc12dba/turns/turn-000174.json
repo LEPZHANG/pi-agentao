@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "174",
+  "completed_at": "2026-12-16T05:47:12.620Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "顺便问下，我们的tianji安装在BW1100下的哪个目录",
+  "response": "天玑在 BW1100 的安装目录是：\n\n```text\n/opt/storage/data1/zfs/tianji\n```\n\n常用路径：\n\n- 源码：`/opt/storage/data1/zfs/tianji/src`\n- 配置：`/opt/storage/data1/zfs/tianji/.env`\n- 日志：`/opt/storage/data1/zfs/tianji/logs/web.log`\n- 验收结果：`/opt/storage/data1/zfs/tianji/results/bw1100-acceptance.json`\n\n查看服务状态：\n\n```bash\nbash /opt/storage/data1/zfs/tianji/scripts/service_bw1100.sh status\n```\n\nASR 的模型和部署脚本则单独放在 `/opt/storage/data1/zfs/asr_test`。"
+}
