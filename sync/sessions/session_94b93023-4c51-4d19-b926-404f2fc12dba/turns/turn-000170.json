@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "170",
+  "completed_at": "2026-12-16T02:58:32.982Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-l8jg6si0:completed\" category=\"task\" type=\"task.completed\" source_kind=\"background_task\" source_id=\"bash-l8jg6si0\">\nTitle: Background process completed\nSeverity: info\nWall time: 362.085 seconds\n将 Qwen 改为内网共享监听并验证天玑接入 completed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-l8jg6si0/output.log\" bytes=\"454\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-l8jg6si0/output.log\n</output-file>\n</notification>",
+  "response": "已改好，现在支持内网直接连接，**不需要隧道**。\n\n```text\nBase URL: http://202.127.0.235:30015/v1\n模型名: Qwen3.8-Flash-Next-Channel-INT8-w8a8\nAPI Key: 不需要；SDK 必填时填 EMPTY\n```\n\n已从当前电脑直接调用该地址，实际返回 `OK`；天玑接入也已复测通过。\n\n连接测试：\n\n```bash\ncurl http://202.127.0.235:30015/v1/models\n```\n\n对话示例：\n\n```bash\ncurl http://202.127.0.235:30015/v1/chat/completions \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"Qwen3.8-Flash-Next-Channel-INT8-w8a8\",\n    \"messages\": [{\"role\": \"user\", \"content\": \"只回复 OK\"}],\n    \"temperature\": 0,\n    \"max_tokens\": 16,\n    \"chat_template_kwargs\": {\"enable_thinking\": false}\n  }'\n```\n\n当前服务监听 `0.0.0.0:30015`，没有接口鉴权，请只在可信内网使用。多人共享时最大运行并发为 `16`，超出部分会排队。"
+}
