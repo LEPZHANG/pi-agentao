@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "150",
+  "completed_at": "2026-12-16T02:04:09.197Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-3sa1dzxi:failed\" category=\"task\" type=\"task.failed\" source_kind=\"background_task\" source_id=\"bash-3sa1dzxi\">\nTitle: Background process failed\nSeverity: warning\nWall time: 150.243 seconds\nBash: setsid -w env DISPLAY=:0 SSH_ASKPASS=\"$PWD/.bw1100-askpass.s… failed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-3sa1dzxi/output.log\" bytes=\"7874\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-3sa1dzxi/output.log\n</output-file>\n</notification>",
+  "response": "原因明确：Transformers 5.12 会在父类初始化时读取 `thinker_config`，而 `qwen_asr` 直到父类初始化后才赋值。我会用独立副本修正这一顺序和装饰器写法，不修改原始安装包。"
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "92",
+  "completed_at": "2026-12-15T10:24:35.360Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-hjzafm16:killed\" category=\"task\" type=\"task.killed\" source_kind=\"background_task\" source_id=\"bash-hjzafm16\">\nTitle: Background process killed\nSeverity: warning\nWall time: 494.188 seconds\n按项目默认 pip 安装锁定核心依赖和 BGE CPU 环境 was stopped. Reason: 实测阿里云镜像文件下载更快；保留 pip 缓存并切换镜像，不改变 Python 与锁定版本\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-hjzafm16/output.log\" bytes=\"26\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-hjzafm16/output.log\n</output-file>\n</notification>",
+  "response": "现在主要等待依赖包落盘。我做一次有界等待，随后直接读取天玑启动、登录和测试结果；模型下载仍在后台继续。"
+}

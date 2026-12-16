@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "69",
+  "completed_at": "2026-12-15T09:40:11.026Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-zpkzp6vm:killed\" category=\"task\" type=\"task.killed\" source_kind=\"background_task\" source_id=\"bash-zpkzp6vm\">\nTitle: Background process killed\nSeverity: warning\nWall time: 263.100 seconds\n上传本机已安装的 CPython 3.13.18 运行时到 BW1100 was stopped. Reason: SCP 未形成有效远端文件，切换到已验证可用的 rsync 通道\n</notification>",
+  "response": "已将 CPython 上传切换到此前验证可用的 rsync 通道，任务正在运行。\n\n现有 Python 安装、BGE 和 Qwen 下载仍保持运行。等运行时完整上传后，会继续完成天玑依赖安装并启动服务。"
+}

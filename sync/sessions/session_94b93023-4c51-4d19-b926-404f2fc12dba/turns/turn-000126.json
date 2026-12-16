@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "126",
+  "completed_at": "2026-12-16T01:15:07.685Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-b06f2t4a:failed\" category=\"task\" type=\"task.failed\" source_kind=\"background_task\" source_id=\"bash-b06f2t4a\">\nTitle: Background process failed\nSeverity: warning\nWall time: 54086.546 seconds\nQwen 接入后自动启动四实例 ASR 并执行四语种与天玑双通道验收 failed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-b06f2t4a/output.log\" bytes=\"47\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-b06f2t4a/output.log\n</output-file>\n</notification>",
+  "response": ""
+}

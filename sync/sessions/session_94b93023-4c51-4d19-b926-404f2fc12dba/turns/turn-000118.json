@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "118",
+  "completed_at": "2026-12-16T01:04:14.940Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-kf4y81ng:killed\" category=\"task\" type=\"task.killed\" source_kind=\"background_task\" source_id=\"bash-kf4y81ng\">\nTitle: Background process killed\nSeverity: warning\nWall time: 64630.340 seconds\n以容器写权限重新下载 Qwen3.8 INT8 模型 was stopped. Reason: 原下载已因第 131 分片 IncompleteRead 退出；清理旧任务并改为仅续传缺失分片\n</notification>",
+  "response": ""
+}

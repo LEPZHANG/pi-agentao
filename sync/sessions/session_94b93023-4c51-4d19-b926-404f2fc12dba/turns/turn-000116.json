@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "116",
+  "completed_at": "2026-12-16T01:04:14.937Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "任务跑完了吗",
+  "response": "最后一片是 `model-00131-of-00131.safetensors`，日志显示连接中断导致下载失败。我会只续传这个文件，校验全部 131 个分片后再启动 Qwen。"
+}

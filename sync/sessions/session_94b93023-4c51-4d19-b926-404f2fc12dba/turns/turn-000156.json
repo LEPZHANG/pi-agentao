@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "156",
+  "completed_at": "2026-12-16T02:26:02.162Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-vcmgieq4:failed\" category=\"task\" type=\"task.failed\" source_kind=\"background_task\" source_id=\"bash-vcmgieq4\">\nTitle: Background process failed\nSeverity: warning\nWall time: 231.921 seconds\n对齐模型加载成功后执行四实例四语种最终验收 failed.\n</notification>",
+  "response": "英语样本的真实对齐推理已成功。现在重跑四实例的完整“转写 + 时间戳 + 天玑双通道”链路。"
+}

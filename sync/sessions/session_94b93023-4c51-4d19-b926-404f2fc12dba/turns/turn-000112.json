@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "112",
+  "completed_at": "2026-12-15T10:51:28.089Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-tsrgekbf:completed\" category=\"task\" type=\"task.completed\" source_kind=\"background_task\" source_id=\"bash-tsrgekbf\">\nTitle: Background process completed\nSeverity: info\nWall time: 1193.826 seconds\n等待模型、Web 和 CPU 依赖后执行真实 BGE 向量化验收 completed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-tsrgekbf/output.log\" bytes=\"36\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-tsrgekbf/output.log\n</output-file>\n</notification>",
+  "response": "模型架构预检通过：该模型的 `Qwen4ExpForConditionalGeneration` 在当前海光 SGLang 镜像中有对应实现及 MTP 模块，启动参数也受支持。\n\n目前等待 Qwen 剩余分片下载，之后自动切换、接入天玑并启动四实例 ASR 验收。"
+}

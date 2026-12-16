@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "86",
+  "completed_at": "2026-12-15T09:58:29.498Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-0r9bh5ev:killed\" category=\"task\" type=\"task.killed\" source_kind=\"background_task\" source_id=\"bash-0r9bh5ev\">\nTitle: Background process killed\nSeverity: warning\nWall time: 827.537 seconds\n使用独立 uv 工具安装天玑 Python 3.13 锁定依赖 was stopped. Reason: 官方 PyPI 依赖安装长时间停滞且尚未安装任何核心包，保留缓存并切换到清华镜像与详细日志\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-0r9bh5ev/output.log\" bytes=\"38\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-0r9bh5ev/output.log\n</output-file>\n</notification>",
+  "response": ""
+}

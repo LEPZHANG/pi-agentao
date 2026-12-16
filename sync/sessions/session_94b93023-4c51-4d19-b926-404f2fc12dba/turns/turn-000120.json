@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "120",
+  "completed_at": "2026-12-16T01:04:14.942Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-68xfkadq:killed\" category=\"task\" type=\"task.killed\" source_kind=\"background_task\" source_id=\"bash-68xfkadq\">\nTitle: Background process killed\nSeverity: warning\nWall time: 53850.265 seconds\nQwen 权重完整后自动切换四卡服务并验证天玑接入 was stopped. Reason: 首次完整性检查正确阻止了启动；改为缺失分片续传成功后显式执行同一激活脚本\n</notification>",
+  "response": ""
+}

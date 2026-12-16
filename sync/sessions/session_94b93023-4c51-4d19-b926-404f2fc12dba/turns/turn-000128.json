@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "128",
+  "completed_at": "2026-12-16T01:15:42.301Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-199llh8o:failed\" category=\"task\" type=\"task.failed\" source_kind=\"background_task\" source_id=\"bash-199llh8o\">\nTitle: Background process failed\nSeverity: warning\nWall time: 51834.570 seconds\n全部真实测试完成后汇总验收结果、日志和回滚方法 failed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-199llh8o/output.log\" bytes=\"293\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-199llh8o/output.log\n</output-file>\n</notification>",
+  "response": "已确认该版本支持 `auto/no_buffer/extra_buffer`。我把缓存策略改为 `auto`，由镜像按模型架构选择，避免强制启用不兼容的缓存路径。"
+}

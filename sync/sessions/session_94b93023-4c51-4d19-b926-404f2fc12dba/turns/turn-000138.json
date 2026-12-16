@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "138",
+  "completed_at": "2026-12-16T01:43:18.604Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-s2c6hes9:killed\" category=\"task\" type=\"task.killed\" source_kind=\"background_task\" source_id=\"bash-s2c6hes9\">\nTitle: Background process killed\nSeverity: warning\nWall time: 258.218 seconds\n关闭不兼容的推测解码后启动 Qwen 并执行剩余验收 was stopped. Reason: Qwen 图捕获已完成；按 QSA 支持的组合关闭 radix 前缀复用，解决 page_size=64 校验冲突\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-s2c6hes9/output.log\" bytes=\"48\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-s2c6hes9/output.log\n</output-file>\n</notification>",
+  "response": "Qwen warmup 已成功，日志显示 “The server is fired up and ready to roll”。现在正在跑天玑的结构化 JSON 调用和 Web 已保存配置测试，随后进入 ASR 验收。"
+}

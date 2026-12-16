@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "98",
+  "completed_at": "2026-12-15T10:35:48.633Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-5uuwwygt:killed\" category=\"task\" type=\"task.killed\" source_kind=\"background_task\" source_id=\"bash-5uuwwygt\">\nTitle: Background process killed\nSeverity: warning\nWall time: 1046.298 seconds\nBGE 下载后同步模型并进行真实 CPU 向量化验收 was stopped. Reason: 调整 BGE 验收前置条件：同时等待模型、Web 登录和纯 CPU 依赖完成，避免过早执行\n</notification>",
+  "response": "现在依赖并行下载、BGE 断点续传和 Qwen 下载都在执行。我做一次有界等待，随后检查核心服务和源码测试结果。"
+}

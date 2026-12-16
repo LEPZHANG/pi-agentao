@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "110",
+  "completed_at": "2026-12-15T10:49:26.607Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-to413qcm:completed\" category=\"task\" type=\"task.completed\" source_kind=\"background_task\" source_id=\"bash-to413qcm\">\nTitle: Background process completed\nSeverity: info\nWall time: 1037.022 seconds\nBGE 分段下载改为断点续传并继续校验完整权重 completed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-to413qcm/output.log\" bytes=\"306\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-to413qcm/output.log\n</output-file>\n</notification>",
+  "response": ""
+}

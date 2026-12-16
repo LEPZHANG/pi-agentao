@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "80",
+  "completed_at": "2026-12-15T09:55:21.686Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-xscfxahp:killed\" category=\"task\" type=\"task.killed\" source_kind=\"background_task\" source_id=\"bash-xscfxahp\">\nTitle: Background process killed\nSeverity: warning\nWall time: 2782.796 seconds\n通过 HF Mirror 下载 BGE-M3 的必要 PyTorch 文件 was stopped. Reason: HF Xet 下载长时间停在 268333489 字节，保留部分文件并切换到已验证的 Range 并行续传\n</notification>",
+  "response": "BGE 原下载流确认长时间没有增长，我已停止该任务并保留已有文件。接下来使用独立目录续传和校验，不会与旧下载混写。"
+}

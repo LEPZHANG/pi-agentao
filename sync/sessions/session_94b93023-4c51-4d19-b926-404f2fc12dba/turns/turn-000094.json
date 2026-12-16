@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "94",
+  "completed_at": "2026-12-15T10:25:49.919Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-1wwvt2rb:failed\" category=\"task\" type=\"task.failed\" source_kind=\"background_task\" source_id=\"bash-1wwvt2rb\">\nTitle: Background process failed\nSeverity: warning\nWall time: 1212.355 seconds\n核心依赖就绪后自动启动天玑并验证真实登录 failed.\n</notification>",
+  "response": "核心安装受到单连接限速影响，继续换源收益有限。我改用 pip 并行下载各锁定包，再由 pip 离线安装和校验，不改变依赖版本。"
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "132",
+  "completed_at": "2026-12-16T01:27:44.009Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-hdfe58v8:killed\" category=\"task\" type=\"task.killed\" source_kind=\"background_task\" source_id=\"bash-hdfe58v8\">\nTitle: Background process killed\nSeverity: warning\nWall time: 441.460 seconds\n重试 Qwen 并接续四实例 ASR、四语种和最终验收 was stopped. Reason: Qwen 在 HCU 页式 KV 描述符校验处退出；应用仅限该进程的最小兼容修复后重试\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-hdfe58v8/output.log\" bytes=\"48\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-hdfe58v8/output.log\n</output-file>\n</notification>",
+  "response": "该 FlashAttention 函数实际只读取并行配置，调用方多传了一个无用参数。我会保留原函数行为，只在 Qwen 启动入口兼容这个签名差异，不切换模型或改动注意力计算。"
+}

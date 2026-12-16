@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "106",
+  "completed_at": "2026-12-15T10:48:27.899Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-k7w3n0bl:completed\" category=\"task\" type=\"task.completed\" source_kind=\"background_task\" source_id=\"bash-k7w3n0bl\">\nTitle: Background process completed\nSeverity: info\nWall time: 11.414 seconds\n补齐原测试夹具后重跑天玑隔离源码测试 completed.\n</notification>",
+  "response": "数据库验收也已保存：331 个标签节点、11 个口径版本和 11 个领域配置已恢复，历史对话与转写任务均为 0。BGE 仅剩约 20 MiB 权重分段，继续等待最终校验与向量测试。"
+}

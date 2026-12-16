@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "122",
+  "completed_at": "2026-12-16T01:14:13.097Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-e93hz1ro:killed\" category=\"task\" type=\"task.killed\" source_kind=\"background_task\" source_id=\"bash-e93hz1ro\">\nTitle: Background process killed\nSeverity: warning\nWall time: 49723.843 seconds\nBash: setsid -w env DISPLAY=:0 SSH_ASKPASS=\"$PWD/.bw1100-askpass.s… was stopped. Reason: 清理已完成检查但尚未退出的旧轮询任务\n</notification>",
+  "response": "我会保留首次失败日志，仅删除已退出的新 Qwen 容器后重建；模型文件和原 DeepSeek 容器都保留。"
+}
