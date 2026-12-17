@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "182",
+  "completed_at": "2026-12-17T02:03:50.327Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "他现在正在传吗",
+  "response": "**此刻没有看到正在上传。**\n\n刚刚实时检查到：\n\n- 8777 端口没有正在建立的上传连接。\n- 157 条对应的音频仍是 **0/157 个到位**。\n- 最新清单文件仍停留在 09:21，没有新增音频文件或新的上传请求。\n\n所以当前更像是**音频尚未开始上传、上传暂停或连接中断**，而不是仍在持续传输。"
+}
