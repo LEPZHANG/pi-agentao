@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "187",
+  "completed_at": "2026-12-17T07:24:21.616Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-oa0n54i3:failed\" category=\"task\" type=\"task.failed\" source_kind=\"background_task\" source_id=\"bash-oa0n54i3\">\nTitle: Background process failed\nSeverity: warning\nWall time: 10.763 seconds\n使用可用 ClamAV 包下载病毒库并执行安全扫描 failed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-oa0n54i3/output.log\" bytes=\"799\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-oa0n54i3/output.log\n</output-file>\n</notification>",
+  "response": "ClamAV 的下载源里主程序与库版本不一致。我会按实际依赖补齐匹配版本，不会用不匹配的库强行运行。"
+}

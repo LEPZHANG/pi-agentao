@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "190",
+  "completed_at": "2026-12-17T07:30:06.943Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-iwu5z49c:failed\" category=\"task\" type=\"task.failed\" source_kind=\"background_task\" source_id=\"bash-iwu5z49c\">\nTitle: Background process failed\nSeverity: warning\nWall time: 1.673 seconds\n使用已上传 freshclam 配置执行病毒库更新和扫描 failed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-iwu5z49c/output.log\" bytes=\"39\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-iwu5z49c/output.log\n</output-file>\n</notification>",
+  "response": "BW1100 的硬件参数已确认：Hygon C86-4G、双路共 256 线程、751 GiB 内存，8 张 BW1100 卡，每卡 147440 MiB 显存。安全报告会同时列出当前运行的第三方服务和扫描范围。"
+}

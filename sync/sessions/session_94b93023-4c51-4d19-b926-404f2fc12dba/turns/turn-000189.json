@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "189",
+  "completed_at": "2026-12-17T07:27:09.973Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-o5no8d1i:failed\" category=\"task\" type=\"task.failed\" source_kind=\"background_task\" source_id=\"bash-o5no8d1i\">\nTitle: Background process failed\nSeverity: warning\nWall time: 2.315 seconds\n使用用户级 freshclam 配置更新病毒库并扫描 failed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-o5no8d1i/output.log\" bytes=\"39\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-o5no8d1i/output.log\n</output-file>\n</notification>",
+  "response": ""
+}

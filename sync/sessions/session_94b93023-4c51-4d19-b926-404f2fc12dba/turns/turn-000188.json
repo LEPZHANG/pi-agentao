@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "188",
+  "completed_at": "2026-12-17T07:26:11.137Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-wr8apo3o:failed\" category=\"task\" type=\"task.failed\" source_kind=\"background_task\" source_id=\"bash-wr8apo3o\">\nTitle: Background process failed\nSeverity: warning\nWall time: 16.513 seconds\n使用匹配的 libclamav12 执行病毒库更新与恶意软件扫描 failed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-wr8apo3o/output.log\" bytes=\"197\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-wr8apo3o/output.log\n</output-file>\n</notification>",
+  "response": "ClamAV 主程序已可运行，病毒库更新失败是因为默认配置文件不存在，另外官方下载地址返回了 403。我先补齐用户级配置，再尝试更新。"
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "185",
+  "completed_at": "2026-12-17T07:20:30.593Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-2oo0gyc7:failed\" category=\"task\" type=\"task.failed\" source_kind=\"background_task\" source_id=\"bash-2oo0gyc7\">\nTitle: Background process failed\nSeverity: warning\nWall time: 1.507 seconds\n上传三个语音 tar 并校验解压至 tianji/voice failed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-2oo0gyc7/output.log\" bytes=\"484\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-2oo0gyc7/output.log\n</output-file>\n</notification>",
+  "response": "上传脚本少了非交互认证参数，已修正并重试；安全扫描任务继续运行。"
+}

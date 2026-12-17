@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "193",
+  "completed_at": "2026-12-17T07:40:36.111Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-8guy3zay:completed\" category=\"task\" type=\"task.completed\" source_kind=\"background_task\" source_id=\"bash-8guy3zay\">\nTitle: Background process completed\nSeverity: info\nWall time: 67.133 seconds\n使用明确的用户级病毒库执行 ClamAV 扫描 completed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-8guy3zay/output.log\" bytes=\"296\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-8guy3zay/output.log\n</output-file>\n</notification>",
+  "response": "扫描原始日志里还保留了一次早期的空扫描；我会以最后一次有效扫描为准，避免报告误写成“0 个文件”。"
+}

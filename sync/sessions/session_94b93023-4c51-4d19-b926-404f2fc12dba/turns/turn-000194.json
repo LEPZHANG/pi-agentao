@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "194",
+  "completed_at": "2026-12-17T07:47:41.550Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-57mpzp3k:completed\" category=\"task\" type=\"task.completed\" source_kind=\"background_task\" source_id=\"bash-57mpzp3k\">\nTitle: Background process completed\nSeverity: info\nWall time: 1183.013 seconds\n按修正认证方式上传三包并解压至 voice completed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-57mpzp3k/output.log\" bytes=\"53744\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-57mpzp3k/output.log\n</output-file>\n</notification>",
+  "response": "两项任务均已完成。\n\n## 1. 语音包上传与解压\n\n三个包已上传至 `/opt/storage/data1/zfs/tianji/data/archives/`，**SHA256 校验通过**，并解压到 `/opt/storage/data1/zfs/tianji/voice/`：\n\n| 目录 | WAV 数量 | 清单缺失 |\n|---|---:|---:|\n| `dialogues-zh-1015-remaining` | 157 | 0 |\n| `dialogues-zh-60plus` | 10 | 0 |\n| `dialogues-wu-1015` | 39 | 0 |\n| **合计** | **206** | **0** |\n\n上传报告：`/opt/storage/data1/zfs/tianji/results/voice-upload-report.json`。未自动创建转写任务，也未改动现有模型服务。\n\n## 2. BW1100 配置与安全报告\n\n主要配置如下：\n\n| 项目 | 参数 |\n|---|---|\n| 系统 | Ubuntu 22.04.5 LTS，内核 5.15.0-191-generic |\n| CPU | 2 颗 Hygon C86-4G，每颗 64 核；共 256 线程，采集时 255 在线、1 离线 |\n| 内存 | 751 GiB，采集时可用 632 GiB |\n| GPU | 8 张 BW1100，单卡 147440 MiB，约 144 GiB |\n| 系统盘 | 878G，可用 738G |\n| 数据盘 | 3.5T，可用 2.4T |\n| Docker | 29.1.3 |\n\n**病毒扫描结果：**\n- ClamAV `1.5.5`，病毒库 `3,642,901` 条签名。\n- 扫描 `2686` 个文件、`690.44 MiB`，**检出 0，最后一次扫描无错误日志**。\n- EICAR 标准样本检出自测通过，测试样本已删除。\n- 常见挖矿进程名检查未匹配到目标。\n- 已整理 `980` 条 Debian 包记录，以及天玑、Kimi Code、Hermes、模型推理和 ASR 等额外部署信息。\n\n**本次扫描范围是系统可执行目录和部署脚本，不是全盘扫描**；未扫描模型权重、语音包及业务数据，也不能据此证明不存在 rootkit 或历史入侵。\n\n完整文件：\n- 本地报告：[BW1100-配置与安全扫描报告.md](BW1100-配置与安全扫描报告.md)\n- 远端报告：`/opt/storage/data1/zfs/tianji/docs/BW1100-配置与安全扫描报告.md`\n- 软件清单：`/opt/storage/data1/zfs/tianji/results/third-party-packages.txt`\n- 原始扫描日志：`/home/user/bw1100-security/clamav-scan.log`"
+}
