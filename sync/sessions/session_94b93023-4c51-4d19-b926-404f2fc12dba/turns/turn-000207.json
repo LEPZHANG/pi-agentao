@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "207",
+  "completed_at": "2026-12-18T06:21:11.214Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "ok，这样吧，asr的服务不停，起DeepSeek的服务，然后评估一下DeepSeek和asr两者一起使用的话怎么养会报oom",
+  "response": "共存档正在后台加载模型。后续测试会分别覆盖：DeepSeek 单独推理、四卡 ASR 同时转写、两者并发，以及更长上下文/更长音频；每级都记录成功率和八卡显存，只有余量足够才进入下一档。"
+}

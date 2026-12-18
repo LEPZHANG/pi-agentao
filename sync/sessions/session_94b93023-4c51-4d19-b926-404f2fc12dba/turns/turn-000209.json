@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "209",
+  "completed_at": "2026-12-18T06:31:11.156Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-kttynaob:killed\" category=\"task\" type=\"task.killed\" source_kind=\"background_task\" source_id=\"bash-kttynaob\">\nTitle: Background process killed\nSeverity: warning\nWall time: 246.757 seconds\n按修正脚本启动 DeepSeek 与 ASR 共存档 was stopped. Reason: DeepSeek 进程已退出，继续等待健康检查无意义；先修复日志捕获再诊断\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-kttynaob/output.log\" bytes=\"125\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-kttynaob/output.log\n</output-file>\n</notification>",
+  "response": "当前进度：\n\n- ASR 服务未停止，四个后端和双池均保持健康。\n- Qwen 已停止，释放 0–3 卡。\n- DeepSeek 共存档正在加载，已确认实时日志和显存保护正常。\n- 启动配置暂为：8 卡、`mem-fraction-static=0.68`、最大并发 4、上下文 32768，关闭推测解码和 CUDA Graph。\n- 原模型权重约 **771.4 GB**，无法改成四卡 DeepSeek，只能八卡运行并与 ASR 共享 4–7 卡。\n- 历史测试中，原配置与额外 ASR 并发时最低只剩 **1.9 GiB**，不能直接恢复原 `0.85 / 并发128 / 上下文262144` 配置。\n\n模型完成加载后，会继续验证实际推理、四卡 ASR 同时转写及逐级并发，并给出具体 OOM 条件和安全容量。"
+}
