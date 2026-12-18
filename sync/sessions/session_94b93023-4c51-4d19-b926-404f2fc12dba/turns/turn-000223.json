@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "223",
+  "completed_at": "2026-12-18T07:20:39.714Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "tianji也写一个吧",
+  "response": "天玑运维手册已完成：\n\n**[查看 BW1100-Tianji-运维手册.md](BW1100-Tianji-运维手册.md)**\n\nBW1100 上的位置：\n\n```text\n/opt/storage/data1/zfs/tianji/docs/BW1100-Tianji-运维手册.md\n```\n\n包含：\n\n- 天玑 Web/API、PostgreSQL、模型 Provider 和 ASR 的基本配置。\n- 天玑停止、启动、重启及健康检查命令。\n- PostgreSQL 状态检查和维护顺序。\n- 重启前检查所有账号后台任务，避免中断匹配、发现标签或转写。\n- DeepSeek 与 Qwen3.8 的 Provider 切换检查。\n- 日志位置、数据库备份及常见故障排查。\n- 只重启天玑与整套停机维护的推荐顺序。\n\n本地与远端文件 SHA256 已核对一致。本次只编写文档，没有重启或修改服务。\n\n三服务手册在这里：[BW1100-ASR-DeepSeek-Qwen3.8-运维手册.md](BW1100-ASR-DeepSeek-Qwen3.8-运维手册.md)。"
+}
