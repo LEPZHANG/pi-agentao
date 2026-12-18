@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "228",
+  "completed_at": "2026-12-18T08:08:36.749Z",
+  "finish_reason": "cancelled",
+  "redactions": 0,
+  "prompt": "哦对了，端口号给我改成30013",
+  "response": "`30013` 空闲，但管理员账号刚有一个匹配任务正在运行。为避免中断任务，我不会现在重启 DeepSeek；先确认任务进度，并把新端口启动配置准备好，等所有账号任务空闲后再切换。"
+}

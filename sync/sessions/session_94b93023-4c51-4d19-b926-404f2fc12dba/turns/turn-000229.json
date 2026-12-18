@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "229",
+  "completed_at": "2026-12-18T08:12:43.189Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "不是deepseek的端口30013,ds不变，ssh的端口是30013,写在netplan下",
+  "response": "已完成，**DeepSeek 端口保持 `30014`，没有重启或修改模型服务**。\n\n- SSH 已增加监听端口 `30013`，配置文件：`/etc/ssh/sshd_config.d/99-30013.conf`\n- 原端口 `22` 暂时保留，作为备用登录入口。\n- `sshd` 配置检查通过，已通过 `reload` 平滑生效。\n- 已实际测试以下连接成功：\n  ```bash\n  ssh -p 30013 user@202.127.0.235\n  ```\n- DeepSeek 接口验证正常，返回模型 `DeepSeek-V4.1-Flash-1017`。\n\n**Netplan 不能配置 SSH 端口**，它只能配置网口、IP 和路由，因此端口写在了 `sshd` 配置目录中。之前的网口配置 `/etc/netplan/71-ens14f1-12.40.yaml` 未修改，也没有执行 `netplan apply`。待 `ens14f1` 接好网线并启用该配置后，内网连接地址为：\n\n```bash\nssh -p 30013 user@12.40.7.205\n```"
+}
