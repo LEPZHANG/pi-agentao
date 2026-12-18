@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "206",
+  "completed_at": "2026-12-18T06:10:11.203Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "deepseek起来的端口呢",
+  "response": "**DeepSeek 现在没有启动，所以刚才的端口清单里没有它。**\n\n刚核实：\n\n- 原容器 `sglang`：`Exited (137)`，当前未运行。\n- `30000 / 30001`：当前均无监听。\n- 原内网配置的 OpenAI 兼容接口端口是 **`30000`**：\n  `http://202.127.0.235:30000/v1`\n- 容器使用 host 网络，因此没有单独的 Docker 端口映射。\n\n如果重新启动 DeepSeek，除了 `30000`，SGLang 还可能产生一组动态 RPC 端口，需要以启动后的实际监听为准。当前天玑接入的是 **Qwen `30015`**，不是 DeepSeek。"
+}
