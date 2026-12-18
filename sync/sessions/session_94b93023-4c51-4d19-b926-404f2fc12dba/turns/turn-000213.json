@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "213",
+  "completed_at": "2026-12-18T06:45:53.638Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-y38l20g3:failed\" category=\"task\" type=\"task.failed\" source_kind=\"background_task\" source_id=\"bash-y38l20g3\">\nTitle: Background process failed\nSeverity: warning\nWall time: 314.293 seconds\n先启动八卡 128K DeepSeek，ASR 待其健康后恢复 failed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-y38l20g3/output.log\" bytes=\"122\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-y38l20g3/output.log\n</output-file>\n</notification>",
+  "response": "已确认 `0.68` 失败的直接原因：模型加载后至少需要约 `0.843` 的显存比例，尚未包含可用 KV 缓存。现在正在用 `0.85`、8 卡、128K 启动 DeepSeek。\n\n启动健康后会先验证短请求并读取实际 KV 容量，再判断能否恢复 ASR；不会为了完成“启动 ASR”这个动作而故意触发显存溢出。"
+}
