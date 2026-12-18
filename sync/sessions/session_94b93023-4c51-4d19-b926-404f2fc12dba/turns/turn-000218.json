@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "218",
+  "completed_at": "2026-12-18T06:58:23.022Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-fha50y7y:completed\" category=\"task\" type=\"task.completed\" source_kind=\"background_task\" source_id=\"bash-fha50y7y\">\nTitle: Background process completed\nSeverity: info\nWall time: 305.485 seconds\n以 DP8 合法并发启动八卡 128K DeepSeek completed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-fha50y7y/output.log\" bytes=\"65\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-fha50y7y/output.log\n</output-file>\n</notification>",
+  "response": "同时把天玑运行期 Provider 切换到 DeepSeek `30014`，上下文设置为 131072，并通过天玑自己的 Provider 测试验证，不重启天玑。"
+}
