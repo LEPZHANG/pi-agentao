@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "222",
+  "completed_at": "2026-12-18T07:16:44.198Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "ok，现在给我写一个md，包含重启asr，deepseek，qwen3.8的基本情况，并如何关闭，启动，重启服务，三个服务都要",
+  "response": "运维手册已完成：\n\n**[查看 BW1100-ASR-DeepSeek-Qwen3.8-运维手册.md](BW1100-ASR-DeepSeek-Qwen3.8-运维手册.md)**\n\nBW1100 上的位置：\n\n```text\n/opt/storage/data1/zfs/tianji/docs/BW1100-ASR-DeepSeek-Qwen3.8-运维手册.md\n```\n\n内容包括：\n\n- ASR、DeepSeek、Qwen3.8 的模型、显卡、端口和当前状态。\n- 三个服务各自的停止、启动、重启及健康检查命令。\n- ASR 双池与四个后端的对应关系。\n- DeepSeek＋ASR、Qwen3.8＋ASR 两套推荐启动顺序。\n- 日志位置、显存检查和常见错误处理。\n- DeepSeek 与 Qwen 互斥、DeepSeek 必须先于 ASR 启动等注意事项。\n- 天玑切换模型后需要核对的 Provider 地址和模型名。\n\n本地与远端文件的 SHA256 已核对一致。本次只编写文档，没有重启或改变当前服务。"
+}
