@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "231",
+  "completed_at": "2026-12-18T08:16:11.287Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "那现在把新网线插在ens14f1网口上面，然后执行netplan apply就行是吧",
+  "response": "对，就是这样操作：\n\n1. 把新网线插到 **`ens14f1`** 网口。\n2. 确认网口已有链路：\n   ```bash\n   ip -br link show ens14f1\n   ```\n   看到 `UP` 后执行：\n   ```bash\n   sudo netplan apply\n   ```\n3. 检查 IP 是否生效：\n   ```bash\n   ip -br address show ens14f1\n   ```\n   应显示 `12.40.7.205/16`。\n\n之后用下面的地址登录：\n\n```bash\nssh -p 30013 user@12.40.7.205\n```\n\n操作时先保留当前 `202.127.0.235` 的 SSH 会话，确认新地址可用后再断开。"
+}
