@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "201",
+  "completed_at": "2026-12-18T05:45:22.911Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-ibpahiss:completed\" category=\"task\" type=\"task.completed\" source_kind=\"background_task\" source_id=\"bash-ibpahiss\">\nTitle: Background process completed\nSeverity: info\nWall time: 42.881 seconds\n复跑天玑完整测试含跨用户隔离 completed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-ibpahiss/output.log\" bytes=\"10578\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-ibpahiss/output.log\n</output-file>\n</notification>",
+  "response": "PostgreSQL 临时库升级已通过，37 张业务表都成功追加归属字段，旧数据归管理员，不同用户可使用相同分组名。现在做最后的泄漏面检查：后台上下文、转写缓存与日志、跨用户详情和运行记录。"
+}

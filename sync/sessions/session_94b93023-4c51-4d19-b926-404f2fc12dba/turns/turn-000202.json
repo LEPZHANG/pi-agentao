@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "202",
+  "completed_at": "2026-12-18T05:49:50.508Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-y947avmt:failed\" category=\"task\" type=\"task.failed\" source_kind=\"background_task\" source_id=\"bash-y947avmt\">\nTitle: Background process failed\nSeverity: warning\nWall time: 112.299 seconds\n在 BW1100 预发布目录运行完整测试 failed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-y947avmt/output.log\" bytes=\"33450\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-y947avmt/output.log\n</output-file>\n</notification>",
+  "response": "任务中心确认 **0 运行中、0 排队**，可以进入切换准备。先对现有源码和 PostgreSQL 做一致性备份；备份完成后，只有远端完整测试通过才会切换。"
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "204",
+  "completed_at": "2026-12-18T06:01:45.566Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-ebxurzku:completed\" category=\"task\" type=\"task.completed\" source_kind=\"background_task\" source_id=\"bash-ebxurzku\">\nTitle: Background process completed\nSeverity: info\nWall time: 3.132 seconds\n备份天玑源码和 PostgreSQL 业务库 completed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-ebxurzku/output.log\" bytes=\"558\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-ebxurzku/output.log\n</output-file>\n</notification>",
+  "response": "已在 BW1100 上完成改造并切换，当前服务运行正常。\n\n## 现在的隔离规则\n\n`zhejiang`、`hangzhou`、`jiaxing` 分别拥有独立工作区，以下模块的数据互不可见、互不能修改：\n\n- 任务、情报、对话及分组\n- 领域预设、标签体系\n- 发现标签、匹配工作台\n- 摘要工作台、评审队列\n- 转写任务、上传文件、缓存、导出文件和引擎日志\n\n不仅列表被过滤，按 ID 访问、删除、后台线程、音频及导出接口也会校验归属。\n\n初始状态：\n\n| 账号 | 独立领域 | 标签结构 | 匹配目标 | 转写模板 | 对话和任务 |\n|---|---|---:|---:|---:|---|\n| `zhejiang` | `zhejiang · 特殊物品-test` | 31 个节点 | 2 个 | 3 个 | 空 |\n| `hangzhou` | `hangzhou · 特殊物品-test` | 31 个节点 | 2 个 | 3 个 | 空 |\n| `jiaxing` | `jiaxing · 特殊物品-test` | 31 个节点 | 2 个 | 3 个 | 空 |\n\n标签结构是初始复制，ID 各自独立，后续修改互不影响；没有复制管理员的对话和任务。`admin`、`admin_lep` 继续使用原有管理员工作区。\n\n## 对现有任务的影响\n\n- 等任务中心达到 **0 运行、0 排队**后才切换。\n- 仅重启了天玑应用，没有重启 Qwen、ASR 或 PostgreSQL 容器。\n- 管理员原有 **282 通对话**保持不变。\n- `special-stuff-test` 仍为已完成，`special-stuff-2` 仍为已取消。\n- 启动后的错误日志为 **0**。\n\n## 验证结果\n\n- BW1100 完整测试：**374 通过、2 个环境/按需跳过**。\n- PostgreSQL 临时库迁移：37 张业务表全部通过。\n- 三个真实账号的读取、写入、跨用户访问和删除隔离均已验证。\n- 相同原始对话 ID、相同分组名可在不同账号下共存。\n- 自测产生的对话、分组、临时数据库及角色均已清理。\n- 前端实际登录 `zhejiang` 抽查：任务为 0，领域为独立领域；随后已恢复管理员登录。\n\n备份位于：\n\n- `/opt/storage/data1/zfs/tianji/results/tianji-source-pre-isolation-20261218-054949.tar.gz`\n- `/opt/storage/data1/zfs/tianji/results/tianji-db-pre-isolation-20261218-054949.dump`"
+}
