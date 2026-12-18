@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "214",
+  "completed_at": "2026-12-18T06:49:14.384Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "你还在跑吗",
+  "response": "还在跑，**没有卡死**：\n\n- 48/48 个模型分片已加载完成。\n- 8 个 DeepSeek 调度进程都在运行，CPU 占用约 93–99%。\n- 正在初始化 KV 缓存和后续服务组件，所以 `30014` 健康接口尚未开放。\n- 当前每卡剩余显存约 **20–32 GiB**。\n- ASR 仍按方案暂停，等 DeepSeek 健康后再恢复。\n\n我会继续等它就绪，然后做推理验证和 ASR 恢复测试。"
+}
