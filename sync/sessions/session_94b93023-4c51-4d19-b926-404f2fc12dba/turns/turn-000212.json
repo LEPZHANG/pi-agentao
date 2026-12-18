@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "212",
+  "completed_at": "2026-12-18T06:38:46.678Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "<notification id=\"task:bash-r6mwq85j:failed\" category=\"task\" type=\"task.failed\" source_kind=\"background_task\" source_id=\"bash-r6mwq85j\">\nTitle: Background process failed\nSeverity: warning\nWall time: 125.135 seconds\n绕过不均衡检查并验证 DeepSeek 权重共存加载 failed.\n<output-file path=\"/home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-r6mwq85j/output.log\" bytes=\"122\">\nRead the output file to retrieve the result: /home/lep/.kimi-code/sessions/wm_4baa0a40-89fa-4a49-b361-aa7566c47ca9/session_94b93023-4c51-4d19-b926-404f2fc12dba/agents/main/tasks/bash-r6mwq85j/output.log\n</output-file>\n</notification>",
+  "response": "已按新方案执行：\n\n- 当前 32K 启动尝试已全部终止，无残留 DeepSeek 进程。\n- ASR 已按你允许的方案暂时停止，避免与 DeepSeek 同时抢显存加载。\n- DeepSeek 正在按 **8 卡、131072 tokens（128K）** 加载。\n- 当前保留共存安全档：最大运行并发 4、静态显存比例 0.68、关闭推测解码和 CUDA Graph。\n- DeepSeek 健康后，会立即恢复四实例 ASR，再根据 DeepSeek 的剩余显存决定如何分级加压。\n\n前一次失败已确认是保护机制在部分卡低于 8 GiB 时主动终止加载，ASR 当时仍保持健康。"
+}
