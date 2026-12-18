@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source": "kimi-code-stop-hook",
+  "session_id": "session_94b93023-4c51-4d19-b926-404f2fc12dba",
+  "turn_id": "215",
+  "completed_at": "2026-12-18T06:50:15.336Z",
+  "finish_reason": "completed",
+  "redactions": 0,
+  "prompt": "那现在是ds正在启动过程中是吗",
+  "response": "刚刚复查时，调度子进程已经退出，但主进程还在，健康接口未开放；这不再是正常加载状态。我看一下最后日志，确认是启动失败还是正在重建。"
+}
